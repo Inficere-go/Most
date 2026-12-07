@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <title>Мост — переводчик для глухих и слабослышащих</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>🤟 Мост</h1>
+    <div class="settings">
+      <label>Язык
+        <select id="lang">
+          <option value="ru-RU">Русский</option>
+          <option value="uk-UA">Українська</option>
+          <option value="kk-KZ">Қазақша</option>
+          <option value="en-US">English</option>
+        </select>
+      </label>
+      <button id="fontBtn" class="ghost" title="Размер шрифта">A±</button>
+      <button id="contrastBtn" class="ghost" title="Контраст">◐</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="talk" role="tab">💬 Разговор</button>
+    <button class="tab" data-tab="phrases" role="tab">⚡ Фразы</button>
+    <button class="tab" data-tab="signs" role="tab">✋ Жесты</button>
+  </nav>
+
+  <!-- РАЗГОВОР -->
+  <main>
+    <section id="tab-talk" class="panel active">
+      <div id="liveCaption" class="caption" aria-live="polite">
+        <span class="hint">Нажмите 🎤 — и речь собеседника появится здесь крупным текстом</span>
+      </div>
+      <div class="row center">
+        <button id="micBtn" class="big mic">🎤 Слушать</button>
+        <button id="flipBtn" class="ghost" title="Перевернуть текст для собеседника напротив">🔄 Перевернуть</button>
+      </div>
+
+      <div class="compose">
+        <textarea id="typeInput" rows="2" placeholder="Напишите, что хотите сказать…"></textarea>
+        <button id="speakBtn" class="big primary">🔊 Сказать</button>
+      </div>
+
+      <div class="row space">
+        <h2>История</h2>
+        <button id="clearHistory" class="ghost small">Очистить</button>
+      </div>
+      <ul id="history" class="history"></ul>
+    </section>
+
+    <!-- ФРАЗЫ -->
+    <section id="tab-phrases" class="panel">
+      <p class="muted">Нажмите на фразу — она прозвучит вслух и покажется крупно.</p>
+      <div id="phraseGrid" class="phrase-grid"></div>
+      <form id="addPhraseForm" class="compose">
+        <input id="newPhrase" placeholder="Добавить свою фразу…" maxlength="120">
+        <button class="primary">＋ Добавить</button>
+      </form>
+    </section>
+
+    <!-- ЖЕСТЫ -->
+    <section id="tab-signs" class="panel">
+      <div class="camera-wrap">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div id="camStatus" class="cam-status">Камера выключена</div>
+        <div id="prediction" class="prediction"></div>
+      </div>
+      <div class="row center">
+        <button id="camBtn" class="big primary">📷 Включить камеру</button>
+        <button id="recognizeBtn" class="big" disabled>▶ Распознавать</button>
+      </div>
+
+      <div class="sentence-box">
+        <div id="sentence" class="caption small-caption"><span class="hint">Распознанные слова появятся здесь</span></div>
+        <div class="row center">
+          <button id="sentenceSpeak" class="primary">🔊 Озвучить</button>
+          <button id="sentenceUndo" class="ghost">⌫ Слово</button>
+          <button id="sentenceClear" class="ghost">✖ Очистить</button>
+        </div>
+      </div>
+
+      <details class="train" open>
+        <summary>🎓 Обучение жестам</summary>
+        <p class="muted">
+          Приложение учится <b>вашим</b> жестам. Введите слово, покажите жест в камеру и
+          нажмите «Записать» — 2–3 секунды держите жест, слегка меняя положение руки.
+          Запишите каждый жест 2–3 раза. Рекомендуем также записать «пустой» жест
+          (руки опущены) со словом <code>_</code> — он будет игнорироваться.
+        </p>
+        <div class="compose">
+          <input id="signLabel" placeholder="Слово или фраза, напр. «Привет»" maxlength="60">
+          <button id="recordBtn" class="primary" disabled>⏺ Записать</button>
+        </div>
+        <ul id="signList" class="sign-list"></ul>
+        <div class="row center">
+          <button id="exportBtn" class="ghost small">⬇ Экспорт</button>
+          <label class="ghost small file-btn">⬆ Импорт<input id="importInput" type="file" accept="application/json" hidden></label>
+          <button id="resetSigns" class="ghost small danger">Удалить все</button>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <div id="fullscreen" class="fullscreen" hidden>
+    <div id="fullscreenText"></div>
+    <p class="muted">Нажмите, чтобы закрыть</p>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
